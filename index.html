@@ -1,0 +1,609 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>La Fuente · Restaurant de Mariscos en Cd. Benito Juárez, N.L.</title>
+<meta name="claude:search" content="Sitio web de un restaurante de mariscos con portada fotográfica, menú con fotos de platillos y carta por categoría, ubicación con mapa y botones de ruta, teléfonos para servicio a domicilio, enlaces a apps de delivery y redes sociales. Estilo elegante en azul marino, crema y dorado con tipografía serif.">
+<meta name="description" content="La Fuente, restaurant de mariscos. 36 años sirviendo el mejor sabor del mar. Comedor, servicio a domicilio y delivery en Cd. Benito Juárez, N.L.">
+<link rel="icon" href="img/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy:#0f1e48;
+    --navy-2:#182c66;
+    --ink:#1b2238;
+    --muted:#565c6e;
+    --cream:#f8f4ec;
+    --cream-2:#efe8da;
+    --gold:#b08d57;
+    --gold-2:#c9a76f;
+    --red:#c22a20;
+    --line:#e4dccb;
+    --serif:"Cormorant Garamond",Georgia,serif;
+    --sans:"Jost",system-ui,sans-serif;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth;scroll-padding-top:72px}
+  body{margin:0;font-family:var(--sans);font-weight:400;color:var(--ink);background:#fff;line-height:1.65;-webkit-font-smoothing:antialiased}
+  img{max-width:100%;height:auto;display:block}
+  a{color:inherit}
+  h1,h2,h3,.price,.menu-row .p,.phone-num strong{font-variant-numeric:lining-nums}
+  h1,h2,h3{font-family:var(--serif);font-weight:600;line-height:1.1;margin:0;letter-spacing:.2px}
+  .wrap{width:min(1160px,90%);margin-inline:auto}
+  section{padding:110px 0}
+
+  .eyebrow{display:block;font-family:var(--sans);font-weight:500;text-transform:uppercase;letter-spacing:.32em;font-size:.74rem;color:var(--gold);margin-bottom:14px}
+  .rule{display:flex;align-items:center;justify-content:center;gap:14px;color:var(--gold);margin:18px auto 0}
+  .rule::before,.rule::after{content:"";width:56px;height:1px;background:currentColor;opacity:.7}
+  .rule i{width:6px;height:6px;border:1px solid currentColor;transform:rotate(45deg)}
+  .section-head{text-align:center;max-width:640px;margin:0 auto 60px}
+  .section-head h2{font-size:clamp(2.4rem,5vw,3.6rem);color:var(--navy)}
+  .section-head p{color:var(--muted);font-size:1.06rem;font-weight:300;margin:20px 0 0}
+
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:.7em;padding:1em 2em;font-family:var(--sans);font-weight:500;font-size:.8rem;text-transform:uppercase;letter-spacing:.2em;text-decoration:none;border:1px solid transparent;cursor:pointer;transition:background .25s,color .25s,border-color .25s}
+  .btn svg{width:1.2em;height:1.2em;flex:none}
+  .btn-solid{background:var(--navy);color:#fff;border-color:var(--navy)}
+  .btn-solid:hover{background:var(--gold);border-color:var(--gold)}
+  .btn-line{background:transparent;color:var(--navy);border-color:var(--navy)}
+  .btn-line:hover{background:var(--navy);color:#fff}
+  .btn-gold{background:var(--gold);color:#fff;border-color:var(--gold)}
+  .btn-gold:hover{background:#957444;border-color:#957444}
+
+  /* ---------- Header ---------- */
+  header.top{position:fixed;top:0;left:0;right:0;z-index:50;transition:background .3s, box-shadow .3s}
+  .top .wrap{display:flex;align-items:center;justify-content:space-between;height:72px;gap:16px}
+  .top .brand{opacity:0;pointer-events:none;transition:opacity .3s}
+  .top .brand img{height:46px;width:auto}
+  .top.scrolled{background:rgba(255,255,255,.97);box-shadow:0 1px 0 var(--line)}
+  .top.scrolled .brand{opacity:1;pointer-events:auto}
+  .top nav{display:flex;gap:34px;align-items:center}
+  .top nav a{text-decoration:none;font-size:.78rem;font-weight:500;text-transform:uppercase;letter-spacing:.2em;color:var(--navy);padding:6px 0;border-bottom:1px solid transparent;transition:border-color .2s,color .2s}
+  .top nav a:hover{border-color:var(--gold);color:var(--gold)}
+  .top nav a:focus-visible,.top nav a:active{border-color:var(--gold);color:var(--gold)}
+  .nav-toggle{display:none;background:none;border:0;padding:8px;cursor:pointer;color:var(--navy)}
+  .nav-toggle svg{width:28px;height:28px}
+
+  /* ---------- Hero ---------- */
+  .hero{position:relative;min-height:100vh;min-height:100svh;display:grid;place-items:center;text-align:center;padding:120px 0 90px;
+    background:url("img/fondo-mariscos.jpg") center/cover no-repeat;isolation:isolate}
+  .hero::before{content:"";position:absolute;inset:0;z-index:-1;
+    background:radial-gradient(ellipse at center, rgba(250,247,241,.76) 0%, rgba(250,247,241,.83) 45%, rgba(250,247,241,.92) 100%);
+    backdrop-filter:blur(2px);-webkit-backdrop-filter:blur(2px)}
+  .hero .logo{width:min(560px,86vw);margin:0 auto;filter:drop-shadow(0 10px 30px rgba(15,30,72,.12))}
+  .hero .tagline{font-family:var(--serif);font-style:italic;font-weight:500;font-size:clamp(1.6rem,3.4vw,2.4rem);color:var(--navy);margin:26px auto 0;max-width:720px;line-height:1.25}
+  .hero .ctas{display:flex;flex-wrap:wrap;gap:14px;justify-content:center;margin-top:40px}
+  .hero .meta{margin-top:34px;font-size:.78rem;text-transform:uppercase;letter-spacing:.24em;color:var(--muted);display:flex;flex-wrap:wrap;gap:8px 26px;justify-content:center}
+  .hero .meta span{display:inline-flex;align-items:center;gap:8px}
+  .hero .meta svg{width:16px;height:16px;color:var(--gold)}
+  .scroll-cue{position:absolute;bottom:26px;left:50%;transform:translateX(-50%);width:1px;height:54px;background:linear-gradient(var(--gold),transparent)}
+
+  /* ---------- Comedor ---------- */
+  .dine{background:var(--navy);color:#fff;padding:56px 0}
+  .dine .wrap{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;text-align:center;width:min(860px,90%)}
+  .dine .ic{width:54px;height:54px;margin:0 auto 18px;border:1px solid rgba(201,167,111,.55);border-radius:50%;display:grid;place-items:center}
+  .dine .ic svg{width:24px;height:24px;color:var(--gold-2)}
+  .dine h3{font-size:1.6rem;font-weight:600;margin-bottom:8px}
+  .dine p{margin:0 auto;color:#b9c2dd;font-weight:300;max-width:250px}
+
+  /* ---------- Menú ---------- */
+  #menu{background:#fff}
+  .featured{display:grid;grid-template-columns:repeat(3,1fr);gap:40px 32px;margin-bottom:90px}
+  .dish .pic{aspect-ratio:4/3;overflow:hidden;position:relative;background:var(--cream-2)}
+  .dish .pic img{width:100%;height:100%;object-fit:cover;transition:transform .7s ease}
+  .dish:hover .pic img{transform:scale(1.05)}
+  .dish .pic .tag{position:absolute;top:14px;left:14px;z-index:1;background:rgba(255,255,255,.94);color:var(--navy);font-size:.66rem;font-weight:500;letter-spacing:.22em;text-transform:uppercase;padding:.55em 1em}
+  .dish .body{padding:22px 4px 0;display:grid;gap:6px}
+  .dish h3{font-size:1.7rem;color:var(--navy)}
+  .dish .price{font-family:var(--serif);font-size:1.5rem;font-weight:600;color:var(--gold)}
+  .dish p{grid-column:1/-1;margin:0;color:var(--muted);font-weight:300;font-size:.97rem}
+
+  .menu-board{background:var(--cream);padding:64px clamp(22px,5vw,70px);position:relative}
+  .menu-board::before{content:"";position:absolute;inset:14px;border:1px solid var(--line);pointer-events:none}
+  .menu-board .head{text-align:center;margin-bottom:34px}
+  .menu-board h3{font-size:clamp(2.1rem,4vw,2.8rem);color:var(--navy)}
+  .tabs{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 30px;margin-bottom:40px;position:relative}
+  .tabs button{font:inherit;font-size:.76rem;font-weight:500;letter-spacing:.2em;text-transform:uppercase;background:none;border:0;border-bottom:1px solid transparent;color:var(--muted);padding:8px 0;cursor:pointer;transition:color .2s,border-color .2s}
+  .tabs button:hover{color:var(--navy)}
+  .tabs button[aria-selected="true"]{color:var(--navy);border-color:var(--gold)}
+  .menu-list{display:grid;grid-template-columns:1fr 1fr;gap:0 64px;position:relative}
+  .menu-row{padding:14px 0;border-bottom:1px solid var(--line)}
+  .menu-row .name{font-family:var(--serif);font-weight:600;font-size:1.35rem;color:var(--navy)}
+  .menu-row .desc{display:block;font-family:var(--sans);font-weight:300;color:var(--muted);font-size:.9rem}
+  .menu-row .dots{flex:1;border-bottom:1px dotted #bfae8c;transform:translateY(-6px);min-width:24px}
+  .menu-row .p{font-family:var(--serif);font-weight:600;font-size:1.3rem;color:var(--gold);white-space:nowrap}
+  .menu-empty{grid-column:1/-1;text-align:center;margin:10px 0;color:var(--muted);font-weight:300}
+  .menu-foot{display:flex;flex-direction:column;align-items:center;gap:20px;margin-top:40px;position:relative}
+  .menu-foot p{margin:0;color:var(--muted);font-size:.85rem;font-weight:300}
+
+  /* ---------- Ubicación ---------- */
+  #ubicacion{background:var(--cream)}
+  .notice{display:flex;gap:20px;align-items:flex-start;background:#fff;border-left:3px solid var(--red);padding:26px 30px;margin-bottom:44px;box-shadow:0 12px 34px rgba(15,30,72,.06)}
+  .notice svg{flex:none;width:28px;height:28px;color:var(--red);margin-top:2px}
+  .notice h3{font-size:1.6rem;color:var(--navy);margin-bottom:4px}
+  .notice p{margin:0;color:var(--muted);font-weight:300}
+  .loc{display:grid;grid-template-columns:.85fr 1.15fr;gap:0;background:#fff;box-shadow:0 12px 34px rgba(15,30,72,.06)}
+  .loc .card{padding:46px 42px}
+  .loc .card h3{font-size:2rem;color:var(--navy);margin-bottom:26px}
+  .info-line{display:flex;gap:16px;margin-bottom:22px}
+  .info-line svg{flex:none;width:20px;height:20px;color:var(--gold);margin-top:4px}
+  .info-line b{display:block;font-size:.72rem;font-weight:500;text-transform:uppercase;letter-spacing:.22em;color:var(--navy);margin-bottom:2px}
+  .info-line span{color:var(--muted);font-weight:300}
+  .info-line a{text-decoration:none;border-bottom:1px solid var(--line)}
+  .loc .btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+  .tips{margin:30px 0 0;padding:26px 0 0;list-style:none;border-top:1px solid var(--line)}
+  .tips li{position:relative;padding-left:22px;margin-bottom:10px;font-weight:300;color:var(--ink)}
+  .tips li::before{content:"";position:absolute;left:2px;top:.7em;width:6px;height:6px;border:1px solid var(--gold);transform:rotate(45deg)}
+  .map{min-height:460px;background:var(--cream-2)}
+  .map{position:relative;display:grid;place-items:center}
+  .map-shot{position:absolute;inset:0;display:block;overflow:hidden}
+  .map-shot img{width:100%;height:100%;object-fit:cover;object-position:54% 42%;transition:transform .6s ease}
+  .map-shot:hover img{transform:scale(1.03)}
+  .map-cta{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);background:var(--navy);color:#fff;font-size:.76rem;font-weight:500;letter-spacing:.2em;text-transform:uppercase;padding:1em 1.6em;white-space:nowrap;box-shadow:0 8px 24px rgba(15,30,72,.3)}
+  .map iframe{position:absolute;inset:0;width:100%;height:100%;min-height:460px;border:0;display:block;filter:grayscale(.25)}
+
+  /* ---------- Domicilio ---------- */
+  #domicilio{background:#fff}
+  .deliv{display:grid;grid-template-columns:1fr 1fr;gap:32px}
+  .panel{padding:54px 48px}
+  .phone-panel{background:var(--navy);color:#fff}
+  .phone-panel h3,.apps-panel h3{font-size:2.2rem;margin-bottom:8px}
+  .phone-panel > p{margin:0 0 30px;color:#b9c2dd;font-weight:300}
+  .phone-num{display:flex;align-items:center;gap:16px;text-decoration:none;color:#fff;padding:18px 22px;margin-bottom:12px;border:1px solid rgba(201,167,111,.6);transition:background .2s,border-color .2s}
+  .phone-num:hover{background:rgba(201,167,111,.18);border-color:var(--gold-2)}
+  .phone-num > svg{width:26px;height:26px;flex:none;color:var(--gold-2)}
+  .phone-num strong{flex:1}
+  .phone-num strong{font-family:var(--serif);font-weight:600;font-size:clamp(1.9rem,3.6vw,2.5rem);letter-spacing:.02em}
+  .phone-num span{font-size:.72rem;letter-spacing:.22em;text-transform:uppercase;color:var(--gold-2);border:1px solid rgba(201,167,111,.6);padding:.7em 1.2em;transition:background .2s,color .2s;white-space:nowrap}
+  .phone-num:hover span{background:var(--gold);color:#fff;border-color:var(--gold)}
+  .apps-panel{background:var(--cream)}
+  .apps-panel h3{color:var(--navy)}
+  .apps-panel > p{margin:0 0 30px;color:var(--muted);font-weight:300}
+  .app{display:flex;align-items:center;gap:16px;text-decoration:none;background:#fff;padding:16px 22px;margin-bottom:12px;border:1px solid rgba(176,141,87,.6);box-shadow:0 2px 8px rgba(15,30,72,.06);transition:background .2s,border-color .2s,box-shadow .2s,transform .12s}
+  .app:hover,.app:focus-visible{border-color:var(--gold);box-shadow:0 10px 24px rgba(15,30,72,.12);transform:translateY(-2px)}
+  .app:active{transform:translateY(0) scale(.98);box-shadow:0 2px 6px rgba(15,30,72,.12);background:#fbf7ef}
+  .app .dot{width:48px;height:48px;border-radius:50%;flex:none;display:grid;place-items:center;color:#fff;font-size:.66rem;font-weight:600;letter-spacing:.04em;text-align:center;line-height:1.05}
+  .app .t{flex:1}
+  .app .t b{display:block;font-family:var(--serif);font-size:clamp(1.6rem,3vw,2rem);font-weight:600;color:var(--navy);line-height:1.2}
+  .app .go{font-size:.72rem;letter-spacing:.22em;text-transform:uppercase;color:var(--navy);border:1px solid var(--navy);padding:.7em 1.2em;white-space:nowrap;transition:background .2s,color .2s,border-color .2s}
+  .app:hover .go,.app:focus-visible .go,.app:active .go{background:var(--gold);color:#fff;border-color:var(--gold)}
+  .phone-num:active{transform:scale(.98);background:rgba(201,167,111,.28)}
+  .phone-num{transition:background .2s,border-color .2s,transform .12s}
+  @media (max-width:600px){.app{padding:14px 16px;gap:12px}.app .dot{width:42px;height:42px;font-size:.6rem}.app .t b{font-size:1.45rem;white-space:nowrap}.app .go{padding:.7em .9em;letter-spacing:.14em}}
+
+  /* ---------- Redes ---------- */
+  #redes{background:var(--navy);color:#fff;padding:96px 0}
+  #redes .section-head{margin-bottom:44px}
+  #redes .section-head h2{color:#fff}
+  #redes .section-head p{color:#b9c2dd}
+  .socials{display:grid;grid-template-columns:repeat(2,minmax(0,340px));justify-content:center;gap:20px}
+  .social{display:flex;align-items:center;gap:18px;color:#fff;text-decoration:none;padding:22px 26px;border-radius:14px;box-shadow:0 14px 34px rgba(0,0,0,.28);transition:transform .2s,box-shadow .2s}
+  .social:hover{transform:translateY(-4px);box-shadow:0 20px 40px rgba(0,0,0,.35)}
+  .social-fb{background:#1877f2}
+  .social-ig{background:linear-gradient(45deg,#f58529 0%,#dd2a7b 45%,#8134af 75%,#515bd4 100%)}
+  .social .ico{width:54px;height:54px;border-radius:50%;background:rgba(255,255,255,.2);display:grid;place-items:center;flex:none}
+  .social .ico svg{width:28px;height:28px}
+  .social .txt{flex:1;min-width:0}
+  .social b{display:block;font-family:var(--serif);font-size:1.7rem;font-weight:600;line-height:1.1}
+  .social small{display:block;font-size:.85rem;opacity:.92;overflow-wrap:anywhere}
+  .social .go{font-size:1.4rem;transition:transform .2s}
+  .social:hover .go{transform:translateX(4px)}
+  @media (max-width:600px){.socials{grid-template-columns:minmax(0,1fr)}}
+  footer{background:#0a1534;color:#8f9abb;padding:34px 0;font-size:.85rem;font-weight:300}
+  footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 24px;align-items:center}
+  footer a{color:#fff;text-decoration:none}
+  footer .name{font-family:var(--serif);font-size:1.5rem;color:#fff;font-weight:600}
+
+  .nw{white-space:nowrap}
+  .menu-foot .btn{flex-wrap:wrap;text-align:center;row-gap:.3em}
+  .tels{display:flex;flex-wrap:wrap;gap:10px;margin-top:8px}
+  .tel,.info-line .tel{display:inline-flex;align-items:center;gap:.6em;padding:.65em 1.15em;border:1px solid var(--navy);color:var(--navy);background:#fff;text-decoration:none;font-weight:500;font-size:.95rem;letter-spacing:.04em;white-space:nowrap;transition:background .2s,color .2s}
+  .tel:hover,.info-line .tel:hover{background:var(--navy);color:#fff}
+  .tel svg{width:1.05em;height:1.05em;flex:none}
+  .tel-light{background:transparent;border-color:rgba(255,255,255,.35);color:#fff}
+  .tel-light:hover{background:var(--gold);border-color:var(--gold);color:#fff}
+  footer .tels{margin-top:0}
+  .fab{position:fixed;right:16px;bottom:16px;z-index:60;display:none;box-shadow:0 10px 24px rgba(15,30,72,.3)}
+
+  /* ---------- Responsive ---------- */
+  @media (max-width:980px){
+    .featured{grid-template-columns:repeat(2,1fr)}
+    .loc,.deliv{grid-template-columns:1fr}
+    .map,.map iframe{min-height:360px}
+  }
+  @media (max-width:860px){
+    .nav-toggle{display:block}
+    .top nav{position:absolute;top:72px;left:0;right:0;background:#fff;flex-direction:column;align-items:center;gap:6px;padding:18px 0 24px;border-bottom:1px solid var(--line);display:none}
+    .top nav.open{display:flex}
+    .menu-list{grid-template-columns:1fr}
+    .dine .wrap{grid-template-columns:1fr;gap:30px}
+    .fab{display:inline-flex}
+  }
+  @media (max-width:600px){
+    section{padding:80px 0}
+    .featured{grid-template-columns:1fr}
+    .panel,.loc .card{padding:38px 24px}
+    .hero .btn{width:100%}
+    .hero .ctas{flex-direction:column;width:min(320px,100%);margin-inline:auto}
+    .phone-num span{display:none}
+    .hero .meta{flex-direction:column;align-items:center;letter-spacing:.12em;font-size:.72rem}
+  }
+</style>
+</head>
+<body>
+
+<!-- ================= ENCABEZADO ================= -->
+<header class="top" id="top">
+  <div class="wrap">
+    <a href="#inicio" class="brand" aria-label="La Fuente, inicio"><img src="img/logo-transparente.png" alt="La Fuente · restaurant de mariscos"></a>
+    <button class="nav-toggle" aria-label="Abrir menú de navegación" aria-expanded="false">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+    <nav id="nav">
+      <a href="#inicio">Inicio</a>
+      <a href="#menu" class="menu-link">Menú</a>
+      <a href="#ubicacion">Ubicación</a>
+      <a href="#domicilio">A domicilio</a>
+      <a href="#redes">Redes</a>
+    </nav>
+  </div>
+</header>
+
+<!-- ================= INICIO ================= -->
+<section class="hero" id="inicio">
+  <div class="wrap">
+    <h1><img class="logo" src="img/logo-transparente.png" alt="La Fuente · restaurant de mariscos" width="880" height="497"></h1>
+    <div class="rule" aria-hidden="true"><i></i></div>
+    <p class="tagline">36 años sirviendo el mejor sabor del mar.</p>
+    <div class="ctas">
+      <a href="#menu" class="btn btn-solid">Ver el menú</a>
+      <a href="#ubicacion" class="btn btn-line">Cómo llegar</a>
+    </div>
+    <div class="meta">
+      <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Lunes a domingo · 11:30 AM – 9:00 PM</span>
+      <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg>Centro de Benito Juárez, N.L.</span>
+    </div>
+  </div>
+  <span class="scroll-cue" aria-hidden="true"></span>
+</section>
+
+<!-- ================= SERVICIO DE COMEDOR ================= -->
+<section class="dine" aria-label="Servicio de comedor">
+  <div class="wrap">
+    <div>
+      <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2M7 2v20M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3zm0 0v7"/></svg></div>
+      <h3>Servicio de comedor</h3>
+      <p>Mesas para compartir en familia y con amigos, con la calidez de siempre.</p>
+    </div>
+    <div>
+      <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12c2-2 4-2 6 0s4 2 6 0 4-2 6 0M2 18c2-2 4-2 6 0s4 2 6 0 4-2 6 0M2 6c2-2 4-2 6 0s4 2 6 0 4-2 6 0"/></svg></div>
+      <h3>Mariscos frescos</h3>
+      <p>Cócteles, caldos, filetes, camarones y mucho más.</p>
+    </div>
+    <div>
+      <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg></div>
+      <h3>Todos los días</h3>
+      <p>Lunes a domingo, de 11:30 AM a 9:00 PM.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= MENÚ ================= -->
+<section id="menu">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">Nuestro menú</span>
+      <h2>Especialidades de la casa</h2>
+      <div class="rule" aria-hidden="true"><i></i></div>
+      <p>Los platillos favoritos de nuestros clientes. Consulta el menú completo más abajo.</p>
+    </div>
+
+    <!-- Platillos destacados: se llenan desde la lista FEATURED del script -->
+    <div class="featured" id="featured"></div>
+
+    <div class="menu-board">
+      <div class="head">
+        <span class="eyebrow">Carta</span>
+        <h3>Menú</h3>
+      </div>
+      <div class="tabs" role="tablist" id="tabs"></div>
+      <div class="menu-list" id="menuList" role="tabpanel"></div>
+      <div class="menu-foot">
+        <a href="tel:+528182330311" class="btn btn-solid">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>
+          <span class="nw">Llama y ordena</span> <span class="nw">81 8233 0311</span>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= UBICACIÓN ================= -->
+<section id="ubicacion">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">Ven a visitarnos</span>
+      <h2>Nuestra ubicación</h2>
+      <div class="rule" aria-hidden="true"><i></i></div>
+    </div>
+
+    <div class="notice" role="note">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0zM12 9v4M12 17h.01"/></svg>
+      <div>
+        <h3>Seguimos abiertos, aunque hay obras en la avenida Arturo B. de La Garza</h3>
+        <p>Por las reparaciones en la avenida, te recomendamos abrir la ruta en Google Maps o Waze antes de salir: esto te ayudará a obtener la ruta más rápida.</p>
+      </div>
+    </div>
+
+    <div class="loc">
+      <div class="card">
+        <h3>La Fuente</h3>
+        <div class="info-line">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg>
+          <div><b>Dirección</b><span>Av. Lic. Arturo B. de La Garza 204, Centro de Benito Juárez, 67250 Cd. Benito Juárez, N.L.</span></div>
+        </div>
+        <div class="info-line">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+          <div><b>Horario</b><span>Lunes a domingo · 11:30 AM – 9:00 PM</span></div>
+        </div>
+        <div class="info-line">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>
+          <div><b>Teléfonos</b><span class="tels"><a class="tel" href="tel:+528182330311"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>81 8233 0311</a><a class="tel" href="tel:+528182330332"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>81 8233 0332</a></span></div>
+        </div>
+        <div class="btns">
+          <a class="btn btn-solid" target="_blank" rel="noopener" href="https://maps.app.goo.gl/JfT53gH99jkgbjFQ8">Google Maps</a>
+          <a class="btn btn-line" target="_blank" rel="noopener" href="https://waze.com/ul/h9u8cfk8bd">Waze</a>
+        </div>
+        <!-- EDITAR: cambia estas indicaciones por referencias reales para llegar -->
+        <ul class="tips">
+          <li>Entrada por Arturo B. de la Garza y Ceferino Garza.</li>
+          <li>Estamos sobre la Av. Arturo B. de La Garza, en el Centro de Benito Juárez.</li>
+          <li>¿Dudas para llegar? Llámanos y con gusto te orientamos.</li>
+        </ul>
+      </div>
+      <div class="map" id="map">
+        <a class="map-shot" target="_blank" rel="noopener" href="https://maps.app.goo.gl/JfT53gH99jkgbjFQ8" aria-label="Abrir la ubicación de La Fuente en Google Maps">
+          <img src="img/mapa-ubicacion.jpg" alt="Mapa: La Fuente sobre la Av. Arturo B. de La Garza, entre Gral. Vicente Guerrero y Francisco I. Madero" width="831" height="520">
+          <span class="map-cta">Abrir en Google Maps</span>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= DOMICILIO Y DELIVERY ================= -->
+<section id="domicilio">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">Hasta tu puerta</span>
+      <h2>Servicio a domicilio</h2>
+      <div class="rule" aria-hidden="true"><i></i></div>
+      <p>Llámanos directo o pide en tu aplicación favorita.</p>
+    </div>
+    <div class="deliv">
+      <div class="panel phone-panel">
+        <span class="eyebrow">Directo del restaurante</span>
+        <h3>Pide por teléfono</h3>
+        <p>Toca un número para llamar.</p>
+        <a class="phone-num" href="tel:+528182330311"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg><strong>81 8233 0311</strong><span>Llamar</span></a>
+        <a class="phone-num" href="tel:+528182330332"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg><strong>81 8233 0332</strong><span>Llamar</span></a>
+      </div>
+      <div class="panel apps-panel">
+        <span class="eyebrow">Delivery</span>
+        <h3>También en aplicaciones</h3>
+        <p>Búscanos como <em>Mariscos La Fuente</em> en:</p>
+        <a class="app" href="https://oia.didiglobal.com/dlp/1DEo5A" target="_blank" rel="noopener">
+          <span class="dot" style="background:#ff7d1f">DiDi</span>
+          <span class="t"><b>DiDi Food</b></span>
+          <span class="go">Pedir →</span>
+        </a>
+        <a class="app" href="https://www.ubereats.com/store/mariscos-la-fuente/XSpEZ-gyWgKdZWBLKUrE7g" target="_blank" rel="noopener">
+          <span class="dot" style="background:#06c167">Uber</span>
+          <span class="t"><b>Uber Eats</b></span>
+          <span class="go">Pedir →</span>
+        </a>
+        <a class="app" href="https://www.rappi.com.mx/restaurantes/1930504257-la-fuente-restaurant-de-mariscos" target="_blank" rel="noopener">
+          <span class="dot" style="background:#ff441f">Rappi</span>
+          <span class="t"><b>Rappi</b></span>
+          <span class="go">Pedir →</span>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= REDES SOCIALES ================= -->
+<section id="redes">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">Síguenos</span>
+      <h2>Redes sociales</h2>
+      <div class="rule" aria-hidden="true"><i></i></div>
+      <p>Entérate de nuestros platillos y todo lo que se cocina en el restaurante.</p>
+    </div>
+    <div class="socials">
+      <a class="social social-fb" href="https://www.facebook.com/people/La-Fuente-Restaurant-de-Mariscos/61596100672883/" target="_blank" rel="noopener">
+        <span class="ico"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M14 8V6.5c0-.7.5-1 1-1h2V2h-3c-3 0-4 2-4 4.3V8H8v3.5h2V22h4V11.5h2.7L17 8h-3z"/></svg></span>
+        <span class="txt"><b>Facebook</b><small>La Fuente Restaurant de Mariscos</small></span>
+        <span class="go" aria-hidden="true">→</span>
+      </a>
+      <a class="social social-ig" href="https://www.instagram.com/mariscoslafuentemx/" target="_blank" rel="noopener">
+        <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1.1" fill="currentColor" stroke="none"/></svg></span>
+        <span class="txt"><b>Instagram</b><small>@mariscoslafuentemx</small></span>
+        <span class="go" aria-hidden="true">→</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span class="name">La Fuente</span>
+    <div>Av. Lic. Arturo B. de La Garza 204, Centro, Cd. Benito Juárez, N.L.</div>
+    <div class="tels"><a class="tel tel-light" href="tel:+528182330311"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>81 8233 0311</a><a class="tel tel-light" href="tel:+528182330332"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>81 8233 0332</a></div>
+    <div>© <span id="year"></span> La Fuente · Restaurant de mariscos</div>
+  </div>
+</footer>
+
+<a href="tel:+528182330311" class="btn btn-gold fab" aria-label="Llamar a La Fuente">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>
+  Pedir
+</a>
+
+<script>
+/* =====================================================================
+   EDITA AQUÍ TU MENÚ
+   - FEATURED: platillos destacados con foto (carpeta "fotos/").
+   - MENU: menú completo por categoría.
+   Los nombres son DE EJEMPLO: cámbialos por los reales.
+   ===================================================================== */
+const FEATURED = [
+  { nombre:"Cóctel de camarón grande", desc:"Camarón fresco con salsa coctelera, aguacate, cebolla y cilantro.", foto:"fotos/coctel-grande-azul.jpg" },
+  { nombre:"Tostada de ceviche de pescado", desc:"Pescado fresco marinado en limón con tomate, cebolla, cilantro y aguacate, sobre una tostada de maíz crujiente.", foto:"fotos/tostada-ceviche-azul.jpg" },
+  { nombre:"Filete empanizado", desc:"Filete de pescado empanizado acompañado de arroz, papas y ensalada.", foto:"fotos/filete-empanizado-azul.jpg" },
+  { nombre:"Mariscada individual", desc:"Filete empanizado, camarones empanizados y 2 aros de cebolla empanizados. Acompañado de arroz, papas a la francesa y ensalada.", foto:"fotos/mariscada-individual-azul.jpg" },
+  { nombre:"Camarones empanizados", desc:"Camarones empanizados dorados y crujientes, acompañados de arroz, ensalada y papas a la francesa.", foto:"fotos/camarones-empanizados-azul.jpg" },
+  { nombre:"Caldo de pescado", desc:"Caldo con trozos de pescado y con el sazón de la casa.", foto:"fotos/caldo-pescado-azul.jpg" },
+];
+
+const MENU = {
+  "Entradas": [
+    { nombre:"Consomé", desc:"Natural, con pescado, o con camarón." },
+    { nombre:"Taco gobernador", desc:"" },
+    { nombre:"Aros de cebolla", desc:"" },
+    { nombre:"Papas a la francesa", desc:"" },
+    { nombre:"Camarones gigantes al natural", desc:"" },
+    { nombre:"Queso flameado", desc:"" },
+    { nombre:"Guacamole", desc:"" },
+  ],
+  "Cócteles": [
+    { nombre:"Cóctel de camarón", desc:"Camarón fresco con salsa coctelera, aguacate, cebolla y cilantro. Chico / Grande" },
+    { nombre:"Campechana", desc:"Camarón, pulpo y jaiba." },
+    { nombre:"Copa chabela de camarón", desc:"Camarón fresco con salsa coctelera, aguacate, cebolla y cilantro." },
+    { nombre:"Vuelve a la vida", desc:"Mezcla de mariscos de la casa" },
+  ],
+  "Tostadas y ceviches": [
+    { nombre:"Tostada de ceviche de pescado", desc:"Pescado fresco marinado en limón con tomate, cebolla, cilantro y aguacate, sobre una tostada de maíz crujiente." },
+    { nombre:"Tostada de ceviche de camarón", desc:"Camarón fresco marinado en limón con tomate, cebolla, cilantro y aguacate, sobre una tostada de maíz crujiente." },
+    { nombre:"Ceviche de pescado", desc:"Pescado fresco marinado en limón con tomate, cebolla, cilantro y aguacate." },
+    { nombre:"Ceviche de camarón", desc:"Camarón fresco marinado en limón con tomate, cebolla, cilantro y aguacate." },
+  ],
+  "Filetes": [
+    { nombre:"Filete a la plancha", desc:"" },
+    { nombre:"Filete empanizado", desc:"" },
+    { nombre:"Filete en crema de champiñones", desc:"" },
+    { nombre:"Filete al mojo de ajo", desc:"" },
+    { nombre:"Filete enrollado", desc:"" },
+    { nombre:"Filete con camarón ranchero", desc:"" },
+    { nombre:"Filete a la veracruzana", desc:"" },
+    { nombre:"Filete Fuente", desc:"" },
+    { nombre:"Filete al vapor con verduras", desc:"" },
+    { nombre:"Filete en salsa de aguacate", desc:"" },
+    { nombre:"Filete al ajillo", desc:"" },
+    { nombre:"Filete en salsa de cilantro", desc:"" },
+    { nombre:"Filete en crema y rajas", desc:"" },
+    { nombre:"Filete a la diabla", desc:"" },
+    { nombre:"Filete a la molinera", desc:"" },
+  ],
+  "Camarones": [
+    { nombre:"Camarones empanizados", desc:"" },
+    { nombre:"Camarones a la diabla", desc:"" },
+    { nombre:"Camarones Fuente", desc:"" },
+    { nombre:"Camarones orientales", desc:"" },
+    { nombre:"Pasta Alfredo con camarones", desc:"" },
+    { nombre:"Camarones a la plancha", desc:"" },
+    { nombre:"Camarones rellenos de jaiba", desc:"" },
+    { nombre:"Camarones al ajillo", desc:"" },
+    { nombre:"Camarones a la mexicana", desc:"" },
+    { nombre:"Camarones en aguachile", desc:"" },
+  ],
+  "Caldos": [
+    { nombre:"Caldo de pescado", desc:"Caldo con trozos de pescado y con el sazón de la casa." },
+    { nombre:"Caldo de camarón", desc:"Caldo con camarones y con el sazón de la casa." },
+    { nombre:"Caldo mixto", desc:"Con pescado y camarón." },
+    { nombre:"Sopa de mariscos", desc:"Con pescado, camarón, calamar y surimi." },
+  ],
+  "Pescado frito": [
+    { nombre:"Mojarra frita", desc:"" },
+    { nombre:"Mojarra frita al ajo", desc:"" },
+  ],
+  "Mariscada": [
+    { nombre:"Mariscada individual", desc:"Filete empanizado, camarones empanizados y 2 aros de cebolla empanizados. Acompañado de arroz, papas a la francesa y ensalada." },
+    { nombre:"Mariscada para 3 personas", desc:"" },
+    { nombre:"Mariscada para 6 personas", desc:"" },
+  ],
+  "Mar y tierra": [
+    { nombre:"T-Bone", desc:"" },
+    { nombre:"Chuletón", desc:"" },
+    { nombre:"Sirloin", desc:"" },
+    { nombre:"Arrachera", desc:"" },
+    { nombre:"Milanesa de pollo", desc:"A la plancha o empanizada." },
+  ],
+  "A la carta": [
+    { nombre:"Aguacate relleno", desc:"Camarón o atún." },
+    { nombre:"Chile relleno", desc:"Camarón, atún o jaiba." },
+    { nombre:"Ancas de rana", desc:"" },
+  ],
+  "Bebidas": [
+    { nombre:"Refresco", desc:"" },
+    { nombre:"Limonada", desc:"Natural o mineral." },
+    { nombre:"Jarra de limonada", desc:"Natural o mineral." },
+    { nombre:"Cerveza nacional", desc:"" },
+  ],
+};
+
+/* ---------------- No necesitas editar debajo de esta línea ---------------- */
+const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+
+document.getElementById("featured").innerHTML = FEATURED.map(d => `
+  <article class="dish">
+    <div class="pic">
+      ${d.tag ? `<span class="tag">${esc(d.tag)}</span>` : ""}
+      <img src="${esc(d.foto)}" alt="${esc(d.nombre)}" loading="lazy" width="800" height="600">
+    </div>
+    <div class="body">
+      <h3>${esc(d.nombre)}</h3>
+      <p>${esc(d.desc)}</p>
+    </div>
+  </article>`).join("");
+
+const tabs = document.getElementById("tabs"), list = document.getElementById("menuList");
+const cats = Object.keys(MENU);
+function show(cat){
+  [...tabs.children].forEach(b => b.setAttribute("aria-selected", b.dataset.cat === cat));
+  list.innerHTML = MENU[cat].length ? MENU[cat].map(i => `
+    <div class="menu-row">
+      <span class="name">${esc(i.nombre)}${i.desc ? `<span class="desc">${esc(i.desc)}</span>` : ""}</span>
+    </div>`).join("")
+    : `<p class="menu-empty">Pregunta por los platillos de esta sección:</p><p class="menu-empty"><a class="tel" href="tel:+528182330311"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>81 8233 0311</a></p>`;
+}
+tabs.innerHTML = cats.map(c => `<button role="tab" data-cat="${esc(c)}">${esc(c)}</button>`).join("");
+tabs.addEventListener("click", e => { const b = e.target.closest("button"); if (b) show(b.dataset.cat); });
+show(cats[0]);
+
+/* Encabezado: aparece el logo al bajar */
+const header = document.getElementById("top");
+const onScroll = () => header.classList.toggle("scrolled", window.scrollY > window.innerHeight * 0.6);
+addEventListener("scroll", onScroll, { passive:true }); onScroll();
+
+/* Navegación móvil */
+const toggle = document.querySelector(".nav-toggle"), nav = document.getElementById("nav");
+toggle.addEventListener("click", () => { const o = nav.classList.toggle("open"); toggle.setAttribute("aria-expanded", o); });
+nav.addEventListener("click", e => { if (e.target.tagName === "A") { nav.classList.remove("open"); toggle.setAttribute("aria-expanded", false); } });
+
+/* Mapa: se inserta solo cuando la página no está dentro de otro marco */
+let framed = true; try { framed = window.self !== window.top; } catch (e) {}
+if (!framed) {
+  const f = document.createElement("iframe");
+  f.title = "Mapa: La Fuente, Av. Lic. Arturo B. de La Garza 204, Cd. Benito Juárez";
+  f.loading = "lazy"; f.referrerPolicy = "no-referrer-when-downgrade";
+  f.src = "https://maps.google.com/maps?q=Av.+Lic.+Arturo+B.+de+La+Garza+204,+Centro,+67250+Cd.+Benito+Ju%C3%A1rez,+N.L.&z=16&output=embed";
+  document.getElementById("map").appendChild(f);
+}
+
+document.getElementById("year").textContent = new Date().getFullYear();
+</script>
+</body>
+</html>
