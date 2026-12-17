@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://jesalinas911-lab.github.io/MLF-webpage/sitemap.xml
+Sitemap: https://mariscoslafuente.com.mx/sitemap.xml
